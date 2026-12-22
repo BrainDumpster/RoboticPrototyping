@@ -2,7 +2,12 @@
 
 Spring 2027 · UT Austin School of Information · Mondays 6:00–9:00 pm
 
-This repository holds the code you use with your SO-101 follower arm. It has the servo check, load calibration, screw-test and commissioning scripts and the course configuration file. The strike scripts come later in the term.
+> [!IMPORTANT]
+> **Spring 2027 students will build the Mini Arm 50g.** We chose this arm to keep the cost of building one per student manageable. Do not use the SO-101 instructions below to buy parts, set up software, or operate your Mini Arm.
+>
+> The Mini Arm uses six servos across four models and lacks the serial-bus feedback these scripts expect. The setup, servo checks, load calibration, screw test, and commissioning procedure need to be revised for the Mini Arm.
+
+## Previous SO-101 workflow (reference only)and commissioning scripts and the course configuration file. The strike scripts come later in the term.
 
 You don't need to write this code from scratch. You run it, change named parameters (often with Claude Code's help), and explain what your changes make the hardware do.
 

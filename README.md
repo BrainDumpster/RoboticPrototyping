@@ -3,13 +3,13 @@
 Spring 2027 · UT Austin School of Information · Mondays 6:00–9:00 pm
 
 > [!IMPORTANT]
-> **Spring 2027 students will build the Mini Arm 50g.** We chose this arm to keep the cost of building one per student manageable. Do not use the SO-101 instructions below to buy parts, set up software, or operate your Mini Arm.
+> **You'll build the Mini Arm 50g, and it doesn't use the scripts in this repository.** I chose it to keep the cost of one arm per student manageable. It runs on separate software, `miniarm`, which you get through Canvas. Don't use anything here to buy parts for your arm, set it up or move it.
 >
-> The Mini Arm uses six servos across four models and lacks the serial-bus feedback these scripts expect. The setup, servo checks, load calibration, screw test, and commissioning procedure need to be revised for the Mini Arm.
+> **You still need this repository for the screw test.** From Feb 22 to Mar 8 you'll run its scripts on the department's drive stands. Each stand has an STS3215 servo that reports its position, load and temperature. Your arm's servos can't.
 
-## Previous SO-101 workflow (reference only)
+## What this code is for
 
-This code was written for the SO-101 follower arm. It has the servo check, load calibration, screw-test and commissioning scripts and the course configuration file. The strike scripts come later in the term.
+This repository has the servo check, load calibration and screw-test scripts for the drive stands, and the course configuration file. More scripts come later in the term. The commissioning script was written for the SO-101 arm and is here for reference only.
 
 You don't need to write this code from scratch. You run it, change named parameters (often with Claude Code's help), and explain what your changes make the hardware do.
 
@@ -61,19 +61,21 @@ Pass `--port` on the command line rather than editing `config/course_config.yaml
 | `scripts/servo_check.py` | Reads position, load, temperature, voltage and limits from one servo, torque off | Feb 22, in class |
 | `scripts/calibrate_load.py` | Converts the servo's load reading to N·m using known masses on a lever; saves `calibration/load_calibration_<servo>.json` | Feb 22, in class |
 | `scripts/screw_test.py` | Sets the torque limit, drives the screw on a drive stand and logs the screw test to `logs/` | Feb 22 – Mar 8 |
-| `config/course_config.yaml` | Speed cap, torque and current limits | All term. Never edit the safety limits. |
-| `scripts/commission.py` | Commissioning checklist, limit read-back and one slow test move. Run `lerobot-setup-motors` and `lerobot-calibrate` first | Mar 22 – 25 |
+| `config/course_config.yaml` | Speed cap, torque and current limits for the drive stands | Feb 22 – Mar 8. Never edit the safety limits. |
+| `scripts/commission.py` | **SO-101 only, for reference.** Don't run it on your Mini Arm. Your commissioning checklist is on Canvas | Not used |
 | `course_lib/` | Shared code the scripts use: config checks, safety checks, logging, calibration | You don't run it directly |
 | `tests/` | Tests that run without hardware: `python -m unittest discover -s tests` | Optional |
 
 Scripts and settings are added or updated before the week you need them. Before each session, run `git pull` in the `RoboticPrototyping` folder.
 
-## Safety rules that apply to everything here
+## Safety rules for the drive stands
 
 - Never raise the torque, current or speed limits in `course_config.yaml`.
 - Read the limit values back before every powered run. The scripts print them.
 - Keep the inline STOP switch within reach whenever the supply is plugged in.
-- Never drive screws with your servo at home. Screw testing happens only on department drive stands.
+- Never drive screws with a servo at home. Screw testing happens only on department drive stands.
+
+Your Mini Arm has its own safety rules and its own 5 V supply. Follow the safety page on Canvas.
 
 ## Working with Claude Code
 

@@ -11,10 +11,10 @@ SO101_MOTORS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wr
 # Syllabus rule, kept in code so editing the YAML cannot raise it.
 SYLLABUS_MAX_TEMPERATURE_C = 60
 
-# INSTRUCTOR ONLY. The authoritative ceilings live here, in code, so that editing the YAML (or
+# Only I change these. The authoritative ceilings live here, in code, so that editing the YAML (or
 # pointing --config at another file) can never raise them. The YAML `ceilings:` section may only
-# repeat or lower these. INSTRUCTOR: set after December pilot (and update the YAML to match).
-INSTRUCTOR_CEILINGS = {
+# repeat or lower these. Values marked "Provisional" in the YAML are provisional here too.
+COURSE_CEILINGS = {
     "torque_limit": 500,          # torque units (50 %), the course ceiling once a load calibration exists
     "max_torque_limit": 500,
     "protection_current": 250,
@@ -29,7 +29,7 @@ INSTRUCTOR_CEILINGS = {
     "acceleration": 50,
 }
 # The twist cap before a servo has a load calibration. limits.torque_limit may not exceed it.
-# INSTRUCTOR: set after December pilot.
+# Provisional until I confirm it on the hardware.
 PROVISIONAL_TORQUE_LIMIT = 150
 # Longest sleep between screw-test safety checks (temperature, time, stall).
 MAX_SAMPLE_PERIOD_S = 0.1
@@ -145,11 +145,11 @@ def parse_config(raw: Any) -> CourseConfig:
 def _check_against_ceilings(limits: Limits, ceilings: Limits) -> None:
     for f in fields(Limits):
         value, ceiling = getattr(limits, f.name), getattr(ceilings, f.name)
-        hard = INSTRUCTOR_CEILINGS[f.name]
+        hard = COURSE_CEILINGS[f.name]
         if ceiling > hard:
             raise ConfigError(
-                f"ceilings.{f.name} = {ceiling} is above the instructor's ceiling of {hard}. "
-                "Only the instructor sets ceilings. Put it back to the value from the course repository."
+                f"ceilings.{f.name} = {ceiling} is above the course ceiling of {hard}. "
+                "Don't raise the ceilings. Put it back to the value from the course repository."
             )
         if value > ceiling:
             raise ConfigError(
@@ -158,7 +158,7 @@ def _check_against_ceilings(limits: Limits, ceilings: Limits) -> None:
             )
     if limits.torque_limit > PROVISIONAL_TORQUE_LIMIT:
         raise ConfigError(
-            f"limits.torque_limit = {limits.torque_limit} is above the instructor's provisional cap of "
+            f"limits.torque_limit = {limits.torque_limit} is above the provisional cap of "
             f"{PROVISIONAL_TORQUE_LIMIT}. Put it back at or below {PROVISIONAL_TORQUE_LIMIT}."
         )
     if limits.torque_limit > limits.max_torque_limit:

@@ -26,7 +26,7 @@ PROTECTION_REGISTERS = (
 )
 
 # Status (65) and Unloading_Condition (19) alarm bits, from the Feetech SMS/STS manual (not from
-# LeRobot or rustypot source). INSTRUCTOR: confirm on the drive stand in the December pilot.
+# LeRobot or rustypot source). Provisional until I confirm them on the drive stand.
 STATUS_BITS = {0x01: "voltage", 0x02: "angle sensor", 0x04: "overheat", 0x08: "overcurrent",
                0x10: "angle", 0x20: "overload"}
 PROTECTION_ALARMS = 0x04 | 0x08 | 0x20  # overheat, overcurrent, overload

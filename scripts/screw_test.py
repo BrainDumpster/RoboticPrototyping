@@ -12,7 +12,7 @@ Every reading goes into a CSV file in logs/. At the end the script reports one o
   over_temperature  stopped because the servo got too hot
   protection_tripped  the servo's own overload/overcurrent/overheat protection switched on
 
-Your twist limit can never go above the instructor's provisional cap until your servo has a
+Your twist limit can never go above my provisional cap until your servo has a
 load calibration (scripts/calibrate_load.py). After that, the course ceiling applies.
 
 Examples:

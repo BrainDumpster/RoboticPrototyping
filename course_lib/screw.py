@@ -108,7 +108,7 @@ def choose_twist_limit(
 ) -> int:
     """Pick the twist limit in torque units and refuse it if it is above the allowed ceiling.
 
-    Until this servo has a load calibration, the instructor's provisional cap
+    Until this servo has a load calibration, my provisional cap
     (limits.torque_limit) is the ceiling. After that, the course ceiling applies, but never
     above the Max_Torque_Limit the scripts write to the servo.
     """

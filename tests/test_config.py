@@ -4,7 +4,7 @@ import unittest
 from helpers import sample_config
 
 from course_lib.config import (
-    DEFAULT_CONFIG_PATH, INSTRUCTOR_CEILINGS, PROVISIONAL_TORQUE_LIMIT, ConfigError, load_config, parse_config,
+    DEFAULT_CONFIG_PATH, COURSE_CEILINGS, PROVISIONAL_TORQUE_LIMIT, ConfigError, load_config, parse_config,
 )
 
 NAN = float("nan")
@@ -84,9 +84,9 @@ class ConfigValidationTest(unittest.TestCase):
         raw = sample_config()
         raw["ceilings"]["torque_limit"] = 5000
         raw["limits"]["max_torque_limit"] = 1000
-        with self.assertRaisesRegex(ConfigError, "instructor's ceiling"):
+        with self.assertRaisesRegex(ConfigError, "above the course ceiling"):
             parse_config(raw)
-        for key, hard in INSTRUCTOR_CEILINGS.items():
+        for key, hard in COURSE_CEILINGS.items():
             raw = sample_config()
             raw["ceilings"][key] = hard + 1
             with self.subTest(key=key), self.assertRaises(ConfigError):
@@ -103,10 +103,10 @@ class ConfigValidationTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, "provisional cap"):
             parse_config(raw)
 
-    def test_instructor_ceilings_fit_the_registers(self):
+    def test_course_ceilings_fit_the_registers(self):
         for key, register_max in REGISTER_MAX.items():
-            self.assertLessEqual(INSTRUCTOR_CEILINGS[key], register_max, key)
-        self.assertLessEqual(INSTRUCTOR_CEILINGS["max_temperature_c"], 60)
+            self.assertLessEqual(COURSE_CEILINGS[key], register_max, key)
+        self.assertLessEqual(COURSE_CEILINGS["max_temperature_c"], 60)
 
     def test_screw_loop_tuning_bounds(self):
         raw = sample_config()
